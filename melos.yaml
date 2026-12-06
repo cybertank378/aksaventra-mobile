@@ -1,0 +1,31 @@
+name: aksaventra_mobile_workspace
+repository: https://github.com/cybertank378/aksaventra-mobile
+
+packages:
+  - apps/**
+  - packages/core/**
+  - packages/features/**
+
+command:
+  bootstrap:
+    usePubspecOverrides: true
+    runPubGetInParallel: false
+
+scripts:
+  analyze:
+    description: Run `dart analyze --fatal-infos` in every package.
+    run: dart analyze . --fatal-infos
+    exec:
+      concurrency: 1
+
+  test:unit:
+    description: Run unit and widget tests in every package that has a test/ directory.
+    run: dart run tool/test_runner.dart
+
+  test:module:
+    description: "Run tests with coverage for one package: melos run test:module <package_name>"
+    run: dart run tool/test_runner.dart --coverage --package
+
+  check:boundaries:
+    description: Fail on cross-feature imports or Flutter/Dio/Drift imports in domain/application.
+    run: dart run tool/check_boundaries.dart
