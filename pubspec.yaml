@@ -1,0 +1,21 @@
+name: aksaventra_mobile_workspace
+description: Aksaventra CBT mobile monorepo (Dart Workspace + Melos).
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+workspace:
+  - apps/aksaventra_mobile
+  - packages/core/core_foundation
+  - packages/core/core_network
+  - packages/core/core_storage
+  - packages/core/core_design_system
+  - packages/features/feature_auth
+  - packages/features/feature_exams
+  - packages/features/feature_attempts
+  - packages/features/feature_proctor
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  melos: ^6.3.2
